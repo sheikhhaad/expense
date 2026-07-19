@@ -121,6 +121,7 @@ const NewTransaction = () => {
   };
 
   return (
+    <ScrollView>
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor="#fff" />
 
@@ -239,6 +240,7 @@ const NewTransaction = () => {
         <Text style={styles.saveButtonText}>Save</Text>
       </TouchableOpacity>
     </SafeAreaView>
+      </ScrollView>
   );
 };
 

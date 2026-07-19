@@ -90,7 +90,7 @@ const LoginScreen = () => {
       await getUser();
       router.replace("/(tabs)");
     } catch (error) {
-      console.log("Login error:", error);
+      alert("Login error:", error);
       const msg =
         error?.response?.data?.message ||
         error?.message ||
@@ -176,20 +176,6 @@ const LoginScreen = () => {
           </Animated.View>
         ) : null}
 
-        <TouchableOpacity
-          style={styles.showPinToggle}
-          onPress={() => setShowPin(!showPin)}
-          activeOpacity={0.7}
-        >
-          <Ionicons
-            name={showPin ? "eye-off-outline" : "eye-outline"}
-            size={20}
-            color="#6B7280"
-          />
-          <Text style={styles.showPinText}>
-            {showPin ? "Hide" : "Show"} PIN
-          </Text>
-        </TouchableOpacity>
 
         <TouchableOpacity
           style={[
@@ -391,6 +377,7 @@ const styles = StyleSheet.create({
   loginBtn: {
     backgroundColor: "#9CA3AF",
     height: 55,
+    marginTop:30,
     borderRadius: 14,
     flexDirection: "row",
     justifyContent: "center",

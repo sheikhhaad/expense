@@ -116,7 +116,7 @@ const Register = () => {
       Alert.alert("Success", "Account created successfully!");
       router.replace("/login");
     } catch (error) {
-      console.log("Registration error:", error);
+     alert("Registration error:", error);
       Alert.alert(
         "Error",
         error?.response?.data?.message || error?.message || "Something went wrong"
@@ -300,20 +300,7 @@ const Register = () => {
                 />
               </View>
 
-              <TouchableOpacity
-                style={styles.pinToggle}
-                onPress={() => setShowPin(!showPin)}
-                activeOpacity={0.7}
-              >
-                <Ionicons
-                  name={showPin ? "eye-off-outline" : "eye-outline"}
-                  size={20}
-                  color="#6B7280"
-                />
-                <Text style={styles.pinToggleText}>
-                  {showPin ? "Hide" : "Show"} PIN
-                </Text>
-              </TouchableOpacity>
+                
             </View>
           )}
 

@@ -45,8 +45,10 @@ export default function TabLayout() {
 
       <Tabs.Screen
         name="analytic"
+
         options={{
           title: "Analytics",
+          headerShown:false
         }}
       />
 

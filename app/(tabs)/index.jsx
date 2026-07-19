@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -15,28 +15,60 @@ import RecentTransactions from "../../components/RecentTransactions";
 import { useAuth } from "../../context/AuthContext";
 import { useTransaction } from "../../context/TransactionContext";
 import Loading from "../../components/Loading";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRouter } from "expo-router";
 
 const BalanceCard = () => {
-  const { user, loading: authLoading } = useAuth();
-  const { dashboard, getDashboard, getTransactions, transactions, loading: transactionLoading } = useTransaction();
+  const router = useRouter();
+
+  const { user, loading: authLoading, getUser } = useAuth();
+
+  const {
+    dashboard,
+    getDashboard,
+    getTransactions,
+    transactions,
+    loading: transactionLoading,
+  } = useTransaction();
 
   const [refreshing, setRefreshing] = useState(false);
+  const [checkingToken, setCheckingToken] = useState(true);
 
-  if (authLoading || transactionLoading || !user) {
-    return <Loading message="Updating your dashboard..." />;
-  }
+  // Check token once
+  useEffect(() => {
+    const checkToken = async () => {
+      try {
+        const token = await AsyncStorage.getItem("token");
+
+        if (!token) {
+          router.replace("/login");
+          return;
+        }
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setCheckingToken(false);
+      }
+    };
+
+    checkToken();
+  }, [user]);
 
   const handleRefresh = async () => {
     try {
       setRefreshing(true);
 
-      await Promise.all([getDashboard(), getTransactions()]);
+      await Promise.all([getDashboard(), getTransactions(), getUser()]);
     } catch (error) {
-     alert(error);
+      alert(error.message || "Something went wrong");
     } finally {
       setRefreshing(false);
     }
   };
+
+  if (checkingToken || authLoading || transactionLoading || !user) {
+    return <Loading message="Updating your dashboard..." />;
+  }
 
   return (
     <>

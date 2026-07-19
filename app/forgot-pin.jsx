@@ -32,14 +32,12 @@ const ForgotPinScreen = () => {
       alert("Error", "Please enter your email and password.");
       return;
     }
-    console.log(email, password);
 
     try {
       const response = await api.post(`/verify-email`, {
         email,
         password,
       });
-      console.log(response.data);
 
       if (response.data.message === "User found") {
         setModalVisible(true);

@@ -1,7 +1,7 @@
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const API_URL = "http://192.168.0.35:8000";
+const API_URL = "https://expense-backend-dun-xi.vercel.app";
 
 const api = axios.create({
   baseURL: `${API_URL}/api`,
